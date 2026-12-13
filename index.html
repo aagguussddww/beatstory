@@ -1,75 +1,1650 @@
-# BeatStory Studio
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatStory Studio - Pembuat Visualizer Waveform Audio 9:16</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script data-cfasync="false">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style type="text/css">@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;src:url(/cf-fonts/v/plus-jakarta-sans/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/v/montserrat/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/v/montserrat/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:700;src:url(/cf-fonts/v/montserrat/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Montserrat';font-style:normal;font-weight:900;src:url(/cf-fonts/v/montserrat/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:600;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:600;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:600;src:url(/cf-fonts/v/space-grotesk/5.2.10/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:700;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:700;src:url(/cf-fonts/v/space-grotesk/5.2.10/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Space Grotesk';font-style:normal;font-weight:700;src:url(/cf-fonts/v/space-grotesk/5.2.10/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* Range Slider Styling */
+        input[type=range] {
+            accent-color: #6366f1;
+        }
+        .phone-shadow {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(99, 102, 241, 0.2);
+        }
+        /* Custom select styling */
+        select option {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
 
-00:00 Pratinjau Musik
+    <!-- Top Header Navigation -->
+    <header class="h-16 border-b border-slate-800/80 bg-slate-900/90 backdrop-blur sticky top-0 px-4 md:px-8 flex items-center justify-between z-30 shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-indigo-500/30">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-base md:text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">BeatStory Studio</h1>
+                <p class="text-[11px] text-slate-400 font-medium hidden sm:block" data-i18n="tagline">Pembuat Waveform & Visualizer Social Story (9:16)</p>
+            </div>
+        </div>
 
-## Potong Durasi (Trim Audio)
-Durasi: 15s
-Waktu Mulai: 00:00
+        <!-- Right Header Actions & Language Switcher -->
+        <div class="flex items-center gap-2">
+            <!-- Language Switcher -->
+            <div class="flex items-center bg-slate-950 border border-slate-800 rounded-xl p-1 text-xs">
+                <button id="langIDBtn" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white transition">ID</button>
+                <button id="langENBtn" class="px-2.5 py-1 rounded-lg font-bold text-slate-400 hover:text-slate-200 transition">EN</button>
+            </div>
 
-## Durasi Klip Medsos
-Pilih durasi klip media sosial:
-<div style="display: flex; gap: 10px; flex-wrap: wrap;">
-  <label style="display: flex; align-items: center; gap: 5px;">
-    <input type="radio" name="medsos-duration" value="15s" checked> 15s
-  </label>
-  <label style="display: flex; align-items: center; gap: 5px;">
-    <input type="radio" name="medsos-duration" value="30s"> 30s
-  </label>
-  <label style="display: flex; align-items: center; gap: 5px;">
-    <input type="radio" name="medsos-duration" value="60s"> 60s
-  </label>
-  <label style="display: flex; align-items: center; gap: 5px;">
-    <input type="radio" name="medsos-duration" value="120s"> 120s
-  </label>
-  <label style="display: flex; align-items: center; gap: 5px;">
-    <input type="radio" name="medsos-duration" value="custom"> Custom
-  </label>
-  <input type="text" id="custom-duration" style="display: none; width: 60px; padding: 3px; border: 1px solid #ccc; border-radius: 3px;" placeholder="menit" maxlength="5">
-</div>
-<script>
-  const durationRadios = document.querySelectorAll('input[name="medsos-duration"]');
-  const customInput = document.getElementById('custom-duration');
-  
-  durationRadios.forEach(radio => {
-    radio.addEventListener('change', function() {
-      if (this.value === 'custom') {
-        customInput.style.display = 'inline-block';
-        customInput.focus();
-      } else {
-        customInput.style.display = 'none';
-        customInput.value = '';
-      }
-    });
-  });
-  
-  // Validasi input custom
-  customInput.addEventListener('blur', function() {
-    if (this.value && !/^\d+s?$/.test(this.value)) {
-      alert('Masukkan durasi dalam format angka (misal: 15s atau 30)');
-      // Kembalikan ke pilihan sebelumnya (60s)
-      document.querySelector('input[value="60s"]').checked = true;
-    }
-  });
-</script>
+            <!-- Quick Randomize -->
+            <button id="randomizeBtn" title="Acak Semua / Randomize All" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-indigo-300 border border-slate-700/80 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-dice"></i>
+                <span class="hidden md:inline" data-i18n="randomize">Acak Design</span>
+            </button>
 
-## File Media & Gambar Background
+            <!-- Mobile Share Button (Web Share API) -->
+            <button id="shareBtn" title="Bagikan / Share" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-400 border border-slate-700 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span class="hidden sm:inline" data-i18n="shareApp">Bagikan</span>
+            </button>
 
-## Teks Judul & Artist
-Posisi Vertikal Teks 0 px
-Tampilkan Bar Story Top
+            <!-- Direct Single MP4 Download Button -->
+            <button id="exportVideoBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-indigo-600/30 transition flex items-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-circle-down text-xs"></i>
+                <span data-i18n="exportVideo">Download MP4</span>
+            </button>
+        </div>
+    </header>
 
-## Layer Gradien Warna & Blend Mode
-Transparansi Layer Gradien 50%
+    <!-- Main Workspace (2 Columns layout) -->
+    <div class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 md:p-6 overflow-y-auto">
+        
+        <!-- COLUMN 1 (LEFT / STICKY PREVIEW & TRIMMER): Preview Canvas + Potong Trim Panel -->
+        <div class="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-20 h-fit">
+            
+            <!-- Phone Preview Container (9:16 Canvas) -->
+            <div class="relative w-full max-w-[340px] sm:max-w-[360px] mx-auto aspect-[9/16] rounded-[32px] bg-slate-900 border-[6px] border-slate-800 phone-shadow flex flex-col overflow-hidden items-center justify-center group">
+                
+                <!-- Phone Notch / Camera Pill -->
+                <div class="absolute top-2.5 z-30 w-24 h-4 bg-slate-950/80 backdrop-blur rounded-full flex items-center justify-center gap-2 pointer-events-none">
+                    <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-slate-900"></div>
+                </div>
 
-## Gaya & Warna Waveform
-Posisi Vertikal Waveform 65%
+                <!-- Canvas Visualizer (Resolution: 1080 x 1920) -->
+                <canvas id="storyCanvas" width="1080" height="1920" class="w-full h-full object-cover rounded-[26px]"></canvas>
 
-## Pengaturan Audio (Volume & Tempo)
-Volume Audio 100%
-Tempo / Kecepatan 1.0x
+                <!-- Floating Playback Controls Overlay -->
+                <div class="absolute bottom-5 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-slate-700/80 shadow-2xl flex items-center gap-4 z-20">
+                    <button id="playPauseBtn" class="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-sm shadow-lg shadow-indigo-600/40 transition">
+                        <i class="fa-solid fa-play ml-0.5"></i>
+                    </button>
+                    <div class="flex flex-col">
+                        <span id="currentTimeText" class="text-xs font-mono font-bold text-slate-100">00:00</span>
+                        <span class="text-[10px] text-slate-400" data-i18n="previewTimeLabel">Pratinjau Musik</span>
+                    </div>
+                    <button id="stopBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs transition">
+                        <i class="fa-solid fa-stop"></i>
+                    </button>
+                </div>
 
-## Efek Visual Background
-Efek Jedak-Jeduk (Beat Pulse)
-Kekuatan Jedak 20%
-Blur Foto 12px
-Gelap Overlay 40%
+                <!-- Recording Status Badge -->
+                <div id="recordingBadge" class="hidden absolute top-10 left-1/2 -translate-x-1/2 bg-rose-600/90 backdrop-blur px-3 py-1 rounded-full border border-rose-400 text-white text-xs font-bold flex items-center gap-2 z-30 animate-pulse">
+                    <span class="w-2 h-2 rounded-full bg-white"></span>
+                    <span data-i18n="recordingText">MEREKAM VIDEO...</span>
+                </div>
+            </div>
+
+            <!-- Panel Potong Durasi (Audio Trimmer Panel) -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-xl max-w-[420px] w-full mx-auto">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-scissors"></i> <span data-i18n="trimTitle">Potong Durasi (Trim Audio)</span>
+                    </h2>
+                    <span id="trimDurationDisplay" class="text-[10px] font-mono bg-indigo-950 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-800">Durasi: 15s</span>
+                </div>
+
+                <!-- Mini Audio Waveform Timeline -->
+                <div class="relative bg-slate-950 rounded-xl p-2 border border-slate-800">
+                    <canvas id="trimWaveformCanvas" class="w-full h-12 block rounded"></canvas>
+                    <div id="trimOverlay" class="absolute inset-[8px] pointer-events-none flex justify-between border-x-2 border-indigo-500 bg-indigo-500/15"></div>
+                </div>
+
+                <!-- Start Time Range Slider -->
+                <div>
+                    <div class="flex justify-between text-xs text-slate-400 mb-1">
+                        <span data-i18n="startTimeLabel">Waktu Mulai:</span>
+                        <span id="startTimeText" class="font-mono text-slate-200">00:00</span>
+                    </div>
+                    <input id="trimStartRange" type="range" min="0" max="100" value="0" step="0.1" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                </div>
+
+                <!-- Clip Length Presets -->
+                <div>
+                    <label class="block text-[11px] font-medium text-slate-400 mb-1.5" data-i18n="clipLengthLabel">Durasi Klip Medsos</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button data-duration="15" class="trim-duration-btn active px-2 py-1.5 text-xs rounded-xl border border-indigo-500 bg-indigo-600/20 text-indigo-300 font-semibold text-center transition">15s (Story)</button>
+                        <button data-duration="30" class="trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition">30s (Reels)</button>
+                        <button data-duration="60" class="trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition">60s (Full)</button>
+                                                <button data-duration="120" class="trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition">120s (Status)</button>
+                                            </div>
+                                        </div>
+                                        <!-- Custom Duration Input -->
+                                        <div class="pt-2 border-t border-slate-800/50">
+                                            <label class="block text-[10px] font-medium text-slate-400 mb-1.5" data-i18n="customDurationLabel">Custom</label>
+                                            <div class="grid grid-cols-4 gap-2">
+                                                <input type="number" id="customDurationInput" min="1" max="300" value="15" class="bg-slate-950 border border-slate-700 rounded-xl px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 w-full">
+                                                <span class="text-xs text-slate-400">detik</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-end space-x-2">
+                                        <button id="applyCustomDuration" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition">Terapkan</button>
+                                    </div>
+                                    </div>
+                                </div>
+
+        </div>
+
+        <!-- COLUMN 2 (RIGHT): Settings, Media, Audio Controls & Layer Blends (Scrollable) -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+            
+            <!-- Section 1: File Upload & Pexels / Cloudflare Worker Background -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="mediaSectionTitle">File Media & Gambar Background</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Audio File Input -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="audioUploadLabel">1. Unggah Musik (Audio)</label>
+                        <label for="audioInput" class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-xl cursor-pointer bg-slate-950/50 hover:bg-slate-800/50 transition group p-2">
+                            <i class="fa-solid fa-music text-slate-400 group-hover:text-indigo-400 text-xl mb-1"></i>
+                            <span id="audioFileName" class="text-xs text-slate-400 group-hover:text-slate-200 text-center truncate max-w-full" data-i18n="selectAudioHint">Pilih File MP3 / WAV</span>
+                            <input id="audioInput" type="file" accept="audio/*" class="hidden" />
+                        </label>
+                    </div>
+
+                    <!-- Background Image & Pexels Search / Random -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="bgUploadLabel">2. Foto Background</label>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex gap-2">
+                                <label for="imageInput" class="flex-1 flex items-center justify-center px-3 py-2 border border-slate-700 hover:border-indigo-500 rounded-xl cursor-pointer bg-slate-950/50 hover:bg-slate-800/50 transition text-xs text-slate-300 gap-2">
+                                    <i class="fa-solid fa-image text-slate-400"></i>
+                                    <span id="imageFileName" class="truncate" data-i18n="uploadImageBtn">Unggah Gambar</span>
+                                    <input id="imageInput" type="file" accept="image/*" class="hidden" />
+                                </label>
+                                <button id="removeImgBtn" title="Hapus foto" class="hidden px-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-xl text-xs">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+
+                            <!-- Pexels Search Bar -->
+                            <div class="flex gap-1.5">
+                                <input id="pexelsSearchInput" type="text" placeholder="Cari di Pexels (misal: Cyberpunk)..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                                <button id="pexelsSearchBtn" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <span class="hidden sm:inline" data-i18n="searchBtn">Cari</span>
+                                </button>
+                            </div>
+
+                            <!-- Random Background Fetcher (Pexels Worker / Auto Fallback) -->
+                            <button id="randomBgBtn" class="w-full py-2 px-3 bg-gradient-to-r from-emerald-600/20 to-teal-600/20 hover:from-emerald-600/30 hover:to-teal-600/30 text-emerald-300 border border-emerald-500/40 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span id="randomBgBtnText" data-i18n="randomBgBtn">Acak Background</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Section 4: Song Title, Artist & Text Position -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-3.5 shadow-xl">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                    <i class="fa-solid fa-font"></i> <span data-i18n="textSectionTitle">Teks Judul & Artist</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="songTitleLabel">Judul Lagu</label>
+                        <input id="songTitleInput" type="text" value="Judul" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="artistNameLabel">Nama Artist / Penyanyi</label>
+                        <input id="artistNameInput" type="text" value="Artist" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                    <!-- Text Position Y Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span data-i18n="textPosYLabel">Posisi Vertikal Teks</span>
+                            <span id="textPosVal" class="font-mono text-slate-400">0 px</span>
+                        </div>
+                        <input id="textPosY" type="range" min="-150" max="150" value="0" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- Progress Bar Toggle -->
+                    <div class="flex items-center justify-between bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-300" data-i18n="showProgressLabel">Tampilkan Bar Story Top</span>
+                        <input id="showProgressToggle" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Section 2: Dedicated Layer Gradient Overlay & Blend Modes -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i> <span data-i18n="gradientLayerTitle">Layer Gradien Warna & Blend Mode</span>
+                    </h2>
+                    <button id="randomGradientBtn" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-shuffle"></i> <span data-i18n="randomGradBtn">Acak Gradien</span>
+                    </button>
+                </div>
+
+                <!-- Gradient Color Presets Swatches -->
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-2" data-i18n="gradPresetLabel">Pilihan Gradien (2-3 Warna)</label>
+                    <div class="grid grid-cols-5 gap-2" id="gradientPresetsContainer">
+                        <!-- Populated dynamically via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Blend Mode & Transparency Slider -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                    <!-- Blend Mode Selector -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="blendModeLabel">Blend Mode (Campuran)</label>
+                        <select id="blendModeSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                            <option value="normal">Normal</option>
+                            <option value="multiply">Multiply (Gelap & Pekat)</option>
+                            <option value="screen">Screen (Terang/Cahaya)</option>
+                            <option value="overlay" selected>Overlay (Kontras)</option>
+                            <option value="soft-light">Soft Light (Lembut)</option>
+                            <option value="hard-light">Hard Light (Tajam)</option>
+                            <option value="color-dodge">Color Dodge</option>
+                            <option value="saturation">Saturation (Kejenuhan)</option>
+                            <option value="hue">Hue (Warna)</option>
+                            <option value="color">Color</option>
+                        </select>
+                    </div>
+
+                    <!-- Transparency / Opacity Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                            <span data-i18n="gradOpacityLabel">Transparansi Layer Gradien</span>
+                            <span id="gradOpacityVal" class="font-mono text-indigo-400 font-bold">50%</span>
+                        </div>
+                        <input id="gradOpacitySlider" type="range" min="0" max="100" value="50" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Visualizer Waveform Style & Theme -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i> <span data-i18n="waveformStyleTitle">Gaya & Warna Waveform</span>
+                    </h2>
+                </div>
+
+                <!-- Style Selector -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+                    <button data-style="bars" class="preset-style-btn active p-2.5 rounded-xl border border-indigo-500 bg-indigo-600/20 text-slate-200 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-chart-simple text-indigo-400 text-base"></i>
+                        <span>Bars</span>
+                    </button>
+                    <button data-style="wave" class="preset-style-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-wave-square text-slate-400 text-base"></i>
+                        <span>Neon Wave</span>
+                    </button>
+                    <button data-style="circle" class="preset-style-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-compact-disc text-slate-400 text-base"></i>
+                        <span>Circular</span>
+                    </button>
+                    <button data-style="pills" class="preset-style-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-ellipsis text-slate-400 text-base"></i>
+                        <span>Pills</span>
+                    </button>
+                    <button data-style="cyber" class="preset-style-btn p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 text-xs font-semibold flex flex-col items-center gap-1.5 transition col-span-2 sm:col-span-1">
+                        <i class="fa-solid fa-bolt text-indigo-400 text-base"></i>
+                        <span>Cyberpunk</span>
+                    </button>
+                </div>
+
+                <!-- Waveform Y-Pos & Color Theme -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Wave Position Y Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span data-i18n="wavePosYLabel">Posisi Vertikal Waveform</span>
+                            <span id="wavePosVal" class="font-mono text-slate-400">65%</span>
+                        </div>
+                        <input id="wavePosY" type="range" min="20" max="80" value="65" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- Theme Color Presets -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="waveThemeLabel">Skema Warna Waveform</label>
+                        <div class="flex gap-2">
+                            <button data-color="indigo" class="color-preset-btn active w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 ring-2 ring-offset-2 ring-offset-slate-900 ring-indigo-500"></button>
+                            <button data-color="cyan" class="color-preset-btn w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400"></button>
+                            <button data-color="sunset" class="color-preset-btn w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500"></button>
+                            <button data-color="neon" class="color-preset-btn w-8 h-8 rounded-full bg-gradient-to-tr from-fuchsia-500 to-pink-500"></button>
+                            <button data-color="mono" class="color-preset-btn w-8 h-8 rounded-full bg-gradient-to-tr from-slate-100 to-slate-400"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <!-- Section 5: Audio Controls (Master Volume & Tempo) -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high"></i> <span data-i18n="audioControlsTitle">Pengaturan Audio (Volume & Tempo)</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Master Volume Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span><i class="fa-solid fa-volume-low text-slate-400 mr-1"></i> <span data-i18n="volumeLabel">Volume Audio</span></span>
+                            <span id="volumeVal" class="font-mono text-indigo-400 font-bold">100%</span>
+                        </div>
+                        <input id="volumeSlider" type="range" min="0" max="150" value="100" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- Speed / Tempo Slider -->
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span><i class="fa-solid fa-gauge-high text-slate-400 mr-1"></i> <span data-i18n="tempoLabel">Tempo / Kecepatan</span></span>
+                            <span id="speedVal" class="font-mono text-indigo-400 font-bold">1.0x</span>
+                        </div>
+                        <input id="speedSlider" type="range" min="0.5" max="1.5" value="1.0" step="0.05" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Background Blur & Beat Pulse Effect -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-3.5 shadow-xl">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic"></i> <span data-i18n="bgFxTitle">Efek Visual Background</span>
+                </h2>
+
+                <!-- Beat Pulse Toggle -->
+                <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-amber-400 text-xs"></i>
+                        <span class="text-xs text-slate-200 font-medium" data-i18n="beatPulseLabel">Efek Jedak-Jeduk (Beat Pulse)</span>
+                    </div>
+                    <input id="bgBeatPulseToggle" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span data-i18n="pulseStrengthLabel">Kekuatan Jedak</span>
+                            <span id="pulseValText" class="font-mono text-slate-400">20%</span>
+                        </div>
+                        <input id="bgBeatStrengthSlider" type="range" min="5" max="50" value="20" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span data-i18n="blurLabel">Blur Foto</span>
+                            <span id="blurValText" class="font-mono text-slate-400">12px</span>
+                        </div>
+                        <input id="bgBlurSlider" type="range" min="0" max="30" value="12" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span data-i18n="dimLabel">Gelap Overlay</span>
+                            <span id="dimValText" class="font-mono text-slate-400">40%</span>
+                        </div>
+                        <input id="bgDimSlider" type="range" min="0" max="90" value="40" class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script data-cfasync="false">
+        // --- TRANSLATION DICTIONARY (ID / EN) ---
+        const i18n = {
+            id: {
+                tagline: "Pembuat Waveform & Visualizer Social Story (9:16)",
+                randomize: "Acak Design",
+                shareApp: "Bagikan",
+                exportVideo: "Download MP4",
+                previewTimeLabel: "Pratinjau Musik",
+                recordingText: "MEREKAM VIDEO...",
+                trimTitle: "Potong Durasi (Trim Audio)",
+                startTimeLabel: "Waktu Mulai:",
+                clipLengthLabel: "Durasi Klip Medsos",
+                mediaSectionTitle: "File Media & Gambar Background",
+                audioUploadLabel: "1. Unggah Musik (Audio)",
+                selectAudioHint: "Pilih File MP3 / WAV",
+                bgUploadLabel: "2. Foto Background",
+                uploadImageBtn: "Unggah Gambar",
+                searchBtn: "Cari",
+                randomBgBtn: "Acak Background (Pexels / Auto)",
+                gradientLayerTitle: "Layer Gradien Warna & Blend Mode",
+                randomGradBtn: "Acak Gradien",
+                gradPresetLabel: "Pilihan Gradien (2-3 Warna)",
+                blendModeLabel: "Blend Mode (Campuran)",
+                gradOpacityLabel: "Transparansi Layer Gradien",
+                waveformStyleTitle: "Gaya & Warna Waveform",
+                wavePosYLabel: "Posisi Vertikal Waveform",
+                waveThemeLabel: "Skema Warna Waveform",
+                textSectionTitle: "Teks Judul & Artist",
+                songTitleLabel: "Judul Lagu",
+                artistNameLabel: "Nama Artist / Penyanyi",
+                textPosYLabel: "Posisi Vertikal Teks",
+                showProgressLabel: "Tampilkan Bar Story Top",
+                audioControlsTitle: "Pengaturan Audio (Volume & Tempo)",
+                volumeLabel: "Volume Audio",
+                tempoLabel: "Tempo / Kecepatan",
+                bgFxTitle: "Efek Visual Background",
+                beatPulseLabel: "Efek Jedak-Jeduk (Beat Pulse)",
+                pulseStrengthLabel: "Kekuatan Jedak",
+                blurLabel: "Blur Foto",
+                dimLabel: "Gelap Overlay"
+            },
+            en: {
+                tagline: "9:16 Audio Waveform & Social Story Visualizer",
+                randomize: "Randomize",
+                shareApp: "Share",
+                exportVideo: "Download MP4",
+                previewTimeLabel: "Music Preview",
+                recordingText: "RECORDING VIDEO...",
+                trimTitle: "Trim Audio Segment",
+                startTimeLabel: "Start Time:",
+                clipLengthLabel: "Social Clip Duration",
+                mediaSectionTitle: "Media Files & Background Image",
+                audioUploadLabel: "1. Upload Audio Track",
+                selectAudioHint: "Select MP3 / WAV file",
+                bgUploadLabel: "2. Background Image",
+                uploadImageBtn: "Upload Image",
+                searchBtn: "Search",
+                randomBgBtn: "Random Background (Pexels / Auto)",
+                gradientLayerTitle: "Gradient Blend Layer & Blend Mode",
+                randomGradBtn: "Random Gradient",
+                gradPresetLabel: "Gradient Color Presets (2-3 Colors)",
+                blendModeLabel: "Blend Mode",
+                gradOpacityLabel: "Gradient Layer Opacity",
+                waveformStyleTitle: "Waveform Style & Theme",
+                wavePosYLabel: "Waveform Vertical Position",
+                waveThemeLabel: "Waveform Color Scheme",
+                textSectionTitle: "Song Title & Artist Info",
+                songTitleLabel: "Song Title",
+                artistNameLabel: "Artist Name",
+                textPosYLabel: "Text Vertical Offset",
+                showProgressLabel: "Show Story Progress Bar",
+                audioControlsTitle: "Audio Controls (Volume & Speed)",
+                volumeLabel: "Master Volume",
+                tempoLabel: "Playback Tempo",
+                bgFxTitle: "Background Visual FX",
+                beatPulseLabel: "Beat Pulse Effect",
+                pulseStrengthLabel: "Pulse Strength",
+                blurLabel: "Photo Blur",
+                dimLabel: "Dim Overlay"
+            }
+        };
+
+        // --- GRADIENT PRESET PALETTES ---
+        const gradientPresets = [
+            { id: 'g1', colors: ['#6366f1', '#a855f7', '#ec4899'], label: 'Purple Dream' },
+            { id: 'g2', colors: ['#06b6d4', '#3b82f6', '#8b5cf6'], label: 'Cyber Ocean' },
+            { id: 'g3', colors: ['#f59e0b', '#ef4444', '#ec4899'], label: 'Sunset Glow' },
+            { id: 'g4', colors: ['#10b981', '#06b6d4', '#3b82f6'], label: 'Emerald Neon' },
+            { id: 'g5', colors: ['#ff007f', '#7f00ff', '#00f0ff'], label: 'Synthwave' },
+            { id: 'g6', colors: ['#111827', '#374151', '#4b5563'], label: 'Dark Mono' },
+            { id: 'g7', colors: ['#f43f5e', '#fb923c', '#facc15'], label: 'Warm Fire' },
+            { id: 'g8', colors: ['#8b5cf6', '#d946ef', '#06b6d4'], label: 'Galactic' },
+            { id: 'g9', colors: ['#000000', '#4338ca', '#67e8f9'], label: 'Deep Space' },
+            { id: 'g10', colors: ['#e11d48', '#9333ea', '#2563eb'], label: 'Vibrant Pulse' }
+        ];
+
+        // --- KONFIGURASI WORKER MANUAL ---
+        // Ganti URL di bawah ini dengan URL Cloudflare Worker Anda:
+        const MANUAL_WORKER_URL = "https://beatstory.livestockreviewcom.workers.dev";
+
+        // --- APP STATE ---
+        const state = {
+            lang: 'id',
+            workerUrl: MANUAL_WORKER_URL,
+            audioBuffer: null,
+            audioContext: null,
+            sourceNode: null,
+            analyserNode: null,
+            gainNode: null,
+            mediaStreamDest: null,
+            
+            // Audio Playback & Trim
+            isPlaying: false,
+            audioDuration: 0,
+            clipDuration: 15,
+            startTime: 0,
+            playbackStartTime: 0,
+            pausedAt: 0,
+            playbackRate: 1.0,
+
+            // Visualizer Config
+            visualStyle: 'bars',
+            wavePosY: 65,
+            colorTheme: 'indigo',
+
+            // Background Image & Filters
+            backgroundImage: null,
+            bgBlur: 12,
+            bgDim: 40,
+            bgBeatPulse: true,
+            bgBeatStrength: 20,
+
+            // Gradient Overlay Layer
+            gradientPreset: gradientPresets[0],
+            gradientBlendMode: 'overlay',
+            gradientOpacity: 50,
+
+            // Text Info
+            songTitle: 'Judul Lagu Favorit',
+            artistName: 'Nama Penyanyi / Artist',
+            textPosY: 0,
+            showProgressBar: true,
+
+            // Cyber Particles
+            particles: Array.from({ length: 40 }, () => ({
+                x: Math.random() * 1080,
+                y: Math.random() * 1920,
+                radius: Math.random() * 4 + 1,
+                speedY: -(Math.random() * 2 + 0.5),
+                alpha: Math.random()
+            })),
+
+            // Video Recording
+            mediaRecorder: null,
+            recordedChunks: []
+        };
+
+        // DOM Elements
+        const canvas = document.getElementById('storyCanvas');
+        const ctx = canvas.getContext('2d');
+        const trimCanvas = document.getElementById('trimWaveformCanvas');
+        const trimCtx = trimCanvas.getContext('2d');
+
+        const audioInput = document.getElementById('audioInput');
+        const imageInput = document.getElementById('imageInput');
+        const removeImgBtn = document.getElementById('removeImgBtn');
+        const randomBgBtn = document.getElementById('randomBgBtn');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const trimStartRange = document.getElementById('trimStartRange');
+        const startTimeText = document.getElementById('startTimeText');
+        const currentTimeText = document.getElementById('currentTimeText');
+        const trimDurationBtns = document.querySelectorAll('.trim-duration-btn');
+
+                // Custom Duration Input Elements
+                const customDurationInput = document.getElementById('customDurationInput');
+                const applyCustomDurationBtn = document.getElementById('applyCustomDuration');
+
+                // Handle trim duration button clicks
+                trimDurationBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        trimDurationBtns.forEach(b => {
+                            b.classList.remove('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
+                            b.classList.add('border-slate-800', 'bg-slate-950', 'text-slate-400');
+                        });
+                        btn.classList.remove('border-slate-800', 'bg-slate-950', 'text-slate-400');
+                        btn.classList.add('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
+                        state.clipDuration = parseFloat(btn.dataset.duration);
+                        document.getElementById('trimDurationDisplay').textContent = `Durasi: ${state.clipDuration}s`;
+
+                        if (state.audioBuffer) {
+                            trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
+                            if (state.startTime > parseFloat(trimStartRange.max)) {
+                                state.startTime = parseFloat(trimStartRange.max);
+                                trimStartRange.value = state.startTime;
+                            }
+                        }
+                        updateTrimUI();
+                        renderTrimWaveform();
+                    });
+                });
+
+                // Handle custom duration input
+                applyCustomDurationBtn.addEventListener('click', () => {
+                    const duration = parseInt(customDurationInput.value) || 15;
+                    if (duration < 1 || duration > 300) {
+                        alert('Durasi harus antara 1-300 detik');
+                        return;
+                    }
+                    // Create a new button for the custom duration
+                    const newBtn = document.createElement('button');
+                    newBtn.dataset.duration = duration;
+                    newBtn.className = 'trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition';
+                    newBtn.textContent = `${duration}s (Custom)`;
+                    // Insert before the Custom label section
+                    const customSection = document.querySelector('div[pt-2]');
+                    if (customSection) {
+                        customSection.parentElement.insertBefore(newBtn, customSection);
+                    } else {
+                        // Fallback: insert after the 60s button container
+                        const presetsDiv = document.querySelector('.grid.grid-cols-3.gap-2');
+                        if (presetsDiv) {
+                            presetsDiv.insertBefore(newBtn, presetsDiv.lastElementChild.nextSibling);
+                        }
+                    }
+                    // Re-attach click listener
+                    newBtn.click();
+
+                    // Update state
+                    state.clipDuration = duration;
+                    document.getElementById('trimDurationDisplay').textContent = `Durasi: ${state.clipDuration}s`;
+
+                    if (state.audioBuffer) {
+                        trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
+                        if (state.startTime > parseFloat(trimStartRange.max)) {
+                            state.startTime = parseFloat(trimStartRange.max);
+                            trimStartRange.value = state.startTime;
+                        }
+                    }
+                    updateTrimUI();
+                    renderTrimWaveform();
+                });
+
+                // Pexels Search DOM
+        const pexelsSearchInput = document.getElementById('pexelsSearchInput');
+        const pexelsSearchBtn = document.getElementById('pexelsSearchBtn');
+
+        // Sliders & Controls
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedSlider = document.getElementById('speedSlider');
+        const presetBtns = document.querySelectorAll('.preset-style-btn');
+        const colorBtns = document.querySelectorAll('.color-preset-btn');
+        const wavePosYInput = document.getElementById('wavePosY');
+        const textPosYInput = document.getElementById('textPosY');
+        const songTitleInput = document.getElementById('songTitleInput');
+        const artistNameInput = document.getElementById('artistNameInput');
+        const showProgressToggle = document.getElementById('showProgressToggle');
+        const bgBlurSlider = document.getElementById('bgBlurSlider');
+        const bgDimSlider = document.getElementById('bgDimSlider');
+        const bgBeatPulseToggle = document.getElementById('bgBeatPulseToggle');
+        const bgBeatStrengthSlider = document.getElementById('bgBeatStrengthSlider');
+
+        // Gradient Layer Controls
+        const blendModeSelect = document.getElementById('blendModeSelect');
+        const gradOpacitySlider = document.getElementById('gradOpacitySlider');
+        const randomGradientBtn = document.getElementById('randomGradientBtn');
+        const gradientPresetsContainer = document.getElementById('gradientPresetsContainer');
+
+        // Language Buttons
+        const langIDBtn = document.getElementById('langIDBtn');
+        const langENBtn = document.getElementById('langENBtn');
+
+        // Export & Share Buttons
+        const shareBtn = document.getElementById('shareBtn');
+        const exportVideoBtn = document.getElementById('exportVideoBtn');
+        const randomizeBtn = document.getElementById('randomizeBtn');
+
+        // Worker Config Setup
+        const workerUrlInput = document.getElementById('workerUrlInput');
+        const toggleWorkerConfigBtn = document.getElementById('toggleWorkerConfigBtn');
+        const workerConfigContainer = document.getElementById('workerConfigContainer');
+        const saveWorkerUrlBtn = document.getElementById('saveWorkerUrlBtn');
+
+        if (workerUrlInput && state.workerUrl) {
+            workerUrlInput.value = state.workerUrl;
+        }
+
+        if (toggleWorkerConfigBtn && workerConfigContainer) {
+            toggleWorkerConfigBtn.addEventListener('click', () => {
+                workerConfigContainer.classList.toggle('hidden');
+            });
+        }
+
+        if (saveWorkerUrlBtn && workerUrlInput && workerConfigContainer) {
+            saveWorkerUrlBtn.addEventListener('click', () => {
+                state.workerUrl = workerUrlInput.value.trim();
+                localStorage.setItem('beatstory_worker_url', state.workerUrl);
+                workerConfigContainer.classList.add('hidden');
+                const msg = state.lang === 'id' ? 'URL Worker berhasil disimpan!' : 'Worker URL saved!';
+                showToast(msg);
+            });
+        }
+
+        // Helper Toast Notification
+        function showToast(message) {
+            let toast = document.getElementById('toastNotification');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'toastNotification';
+                toast.className = 'fixed bottom-6 right-6 bg-slate-800 text-slate-100 border border-slate-700 px-4 py-3 rounded-xl shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 text-xs font-semibold';
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-indigo-400"></i> <span>${message}</span>`;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Language Toggle Handler
+        function setLanguage(lang) {
+            state.lang = lang;
+            if (lang === 'id') {
+                langIDBtn.className = "px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white transition";
+                langENBtn.className = "px-2.5 py-1 rounded-lg font-bold text-slate-400 hover:text-slate-200 transition";
+            } else {
+                langENBtn.className = "px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white transition";
+                langIDBtn.className = "px-2.5 py-1 rounded-lg font-bold text-slate-400 hover:text-slate-200 transition";
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.textContent = i18n[lang][key];
+                }
+            });
+        }
+
+        langIDBtn.addEventListener('click', () => setLanguage('id'));
+        langENBtn.addEventListener('click', () => setLanguage('en'));
+
+        // Populate Gradient Swatches
+        function populateGradientPresets() {
+            gradientPresetsContainer.innerHTML = '';
+            gradientPresets.forEach(preset => {
+                const btn = document.createElement('button');
+                btn.className = `h-9 rounded-xl border-2 transition transform hover:scale-105 ${state.gradientPreset.id === preset.id ? 'border-indigo-500 ring-2 ring-indigo-500/50' : 'border-slate-800'}`;
+                const gradCss = `linear-gradient(135deg, ${preset.colors.join(', ')})`;
+                btn.style.background = gradCss;
+                btn.title = preset.label;
+
+                btn.addEventListener('click', () => {
+                    state.gradientPreset = preset;
+                    populateGradientPresets();
+                });
+
+                gradientPresetsContainer.appendChild(btn);
+            });
+        }
+
+        populateGradientPresets();
+
+        // Web Audio Engine Initialization
+        function initAudioEngine() {
+            if (state.audioContext) return;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            state.audioContext = new AudioCtx();
+
+            state.gainNode = state.audioContext.createGain();
+            state.analyserNode = state.audioContext.createAnalyser();
+            state.analyserNode.fftSize = 256;
+
+            state.gainNode.connect(state.analyserNode);
+            state.analyserNode.connect(state.audioContext.destination);
+
+            state.mediaStreamDest = state.audioContext.createMediaStreamDestination();
+            state.gainNode.connect(state.mediaStreamDest);
+        }
+
+        // File Audio Input Event
+        audioInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            document.getElementById('audioFileName').textContent = file.name;
+            const cleanName = file.name.replace(/\.[^/.]+$/, "");
+            const parts = cleanName.split('-');
+            if (parts.length > 1) {
+                artistNameInput.value = parts[0].trim();
+                songTitleInput.value = parts.slice(1).join('-').trim();
+            } else {
+                songTitleInput.value = cleanName;
+            }
+            state.songTitle = songTitleInput.value;
+            state.artistName = artistNameInput.value;
+
+            initAudioEngine();
+
+            const arrayBuffer = await file.arrayBuffer();
+            state.audioContext.decodeAudioData(arrayBuffer, (buffer) => {
+                state.audioBuffer = buffer;
+                state.audioDuration = buffer.duration;
+                
+                trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
+                trimStartRange.value = 0;
+                state.startTime = 0;
+                state.pausedAt = 0;
+
+                updateTrimUI();
+                renderTrimWaveform();
+            });
+        });
+
+        // Image Input Event
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => {
+                    state.backgroundImage = img;
+                    document.getElementById('imageFileName').textContent = file.name;
+                    removeImgBtn.classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeImgBtn.addEventListener('click', () => {
+            state.backgroundImage = null;
+            imageInput.value = '';
+            document.getElementById('imageFileName').textContent = state.lang === 'id' ? 'Unggah Gambar' : 'Upload Image';
+            removeImgBtn.classList.add('hidden');
+        });
+
+        // Load Image Helper Function
+        function loadImageFromUrl(url, label) {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            randomBgBtn.classList.add('opacity-50', 'pointer-events-none');
+            
+            img.onload = () => {
+                state.backgroundImage = img;
+                document.getElementById('imageFileName').textContent = label;
+                removeImgBtn.classList.remove('hidden');
+                randomBgBtn.classList.remove('opacity-50', 'pointer-events-none');
+            };
+            img.onerror = () => {
+                randomBgBtn.classList.remove('opacity-50', 'pointer-events-none');
+                // Fallback direct Unsplash if custom worker image load fails
+                if (!label.includes('Fallback')) {
+                    const seed = Math.floor(Math.random() * 9999);
+                    loadImageFromUrl(`https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=720&h=1280&fit=crop&sig=${seed}`, 'Unsplash (Fallback)');
+                }
+            };
+            img.src = url;
+        }
+
+        // Pexels Worker & Fallback Background Fetcher
+        async function fetchBackground(searchQuery = '') {
+            const defaultTerms = ['abstract gradient', 'neon cyberpunk', 'dark aesthetic', 'galaxy space', 'vertical wallpaper'];
+            const query = searchQuery.trim() !== '' 
+                ? searchQuery 
+                : (state.songTitle && state.songTitle !== 'Judul Lagu Favorit' ? state.songTitle : defaultTerms[Math.floor(Math.random() * defaultTerms.length)]);
+
+            // Scenario A: If Worker URL is configured
+            if (state.workerUrl) {
+                try {
+                    const page = Math.floor(Math.random() * 15) + 1;
+                    const res = await fetch(`${state.workerUrl}?query=${encodeURIComponent(query)}&page=${page}`);
+                    const data = await res.json();
+
+                    if (data.photos && data.photos.length > 0) {
+                        const randomPhoto = data.photos[Math.floor(Math.random() * data.photos.length)];
+                        const imageUrl = randomPhoto.src.large2x || randomPhoto.src.portrait || randomPhoto.src.large;
+                        loadImageFromUrl(imageUrl, `Pexels: ${randomPhoto.photographer}`);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn("Pexels Worker error or unreachable. Falling back to alternative APIs...", err);
+                }
+            }
+
+            // Scenario B: Fallback Strategy (Unsplash Direct & LoremFlickr)
+            const seed = Math.floor(Math.random() * 9999);
+            const fallbackUrls = [
+                `https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=720&h=1280&fit=crop&sig=${seed}`,
+                `https://loremflickr.com/720/1280/abstract,dark/all?lock=${seed}`
+            ];
+            const chosenUrl = fallbackUrls[Math.floor(Math.random() * fallbackUrls.length)];
+            loadImageFromUrl(chosenUrl, `Auto Photo #${seed}`);
+        }
+
+        // Random Background Button Event
+        randomBgBtn.addEventListener('click', () => {
+            fetchBackground();
+        });
+
+        // Search Pexels Button Event
+        pexelsSearchBtn.addEventListener('click', () => {
+            const query = pexelsSearchInput.value;
+            fetchBackground(query);
+        });
+
+        pexelsSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                fetchBackground(pexelsSearchInput.value);
+            }
+        });
+
+        function playAudio() {
+            if (!state.audioBuffer) return;
+            if (state.audioContext.state === 'suspended') {
+                state.audioContext.resume();
+            }
+
+            if (state.sourceNode) {
+                try { state.sourceNode.stop(); } catch(err) {}
+            }
+
+            state.sourceNode = state.audioContext.createBufferSource();
+            state.sourceNode.buffer = state.audioBuffer;
+            state.sourceNode.playbackRate.value = state.playbackRate;
+
+            state.sourceNode.connect(state.gainNode);
+
+            const offset = state.startTime + state.pausedAt;
+            state.playbackStartTime = state.audioContext.currentTime - state.pausedAt;
+
+            state.sourceNode.start(0, offset, state.clipDuration - state.pausedAt);
+            state.isPlaying = true;
+
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+
+            state.sourceNode.onended = () => {
+                if (state.isPlaying && getElapsedClipTime() >= state.clipDuration - 0.1) {
+                    stopAudio();
+                }
+            };
+        }
+
+        function pauseAudio() {
+            if (!state.isPlaying) return;
+            state.pausedAt = getElapsedClipTime();
+            if (state.sourceNode) {
+                try { state.sourceNode.stop(); } catch(e) {}
+            }
+            state.isPlaying = false;
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+        }
+
+        function stopAudio() {
+            if (state.sourceNode) {
+                try { state.sourceNode.stop(); } catch(e) {}
+            }
+            state.isPlaying = false;
+            state.pausedAt = 0;
+            playPauseBtn.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+            currentTimeText.textContent = '00:00';
+        }
+
+        function getElapsedClipTime() {
+            if (!state.isPlaying) return state.pausedAt;
+            return (state.audioContext.currentTime - state.playbackStartTime) * state.playbackRate;
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (!state.audioBuffer) {
+                showToast(state.lang === 'id' ? 'Silakan upload file musik audio terlebih dahulu!' : 'Please upload an audio file first!');
+                return;
+            }
+            if (state.isPlaying) pauseAudio();
+            else playAudio();
+        });
+
+        stopBtn.addEventListener('click', stopAudio);
+
+        trimStartRange.addEventListener('input', (e) => {
+            state.startTime = parseFloat(e.target.value);
+            state.pausedAt = 0;
+            if (state.isPlaying) playAudio();
+            updateTrimUI();
+        });
+
+        trimDurationBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                trimDurationBtns.forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
+                    b.classList.add('border-slate-800', 'bg-slate-950', 'text-slate-400');
+                });
+                btn.classList.remove('border-slate-800', 'bg-slate-950', 'text-slate-400');
+                btn.classList.add('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
+
+                state.clipDuration = parseFloat(btn.dataset.duration);
+                document.getElementById('trimDurationDisplay').textContent = `Durasi: ${state.clipDuration}s`;
+                
+                if (state.audioBuffer) {
+                    trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
+                    if (state.startTime > trimStartRange.max) {
+                        state.startTime = parseFloat(trimStartRange.max);
+                        trimStartRange.value = state.startTime;
+                    }
+                }
+                updateTrimUI();
+                renderTrimWaveform();
+            });
+        });
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = Math.floor(seconds % 60);
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function updateTrimUI() {
+            startTimeText.textContent = formatTime(state.startTime);
+            if (state.audioDuration > 0) {
+                const overlay = document.getElementById('trimOverlay');
+                const leftPercent = (state.startTime / state.audioDuration) * 100;
+                const widthPercent = (state.clipDuration / state.audioDuration) * 100;
+                overlay.style.left = `${leftPercent}%`;
+                overlay.style.width = `${Math.min(widthPercent, 100 - leftPercent)}%`;
+            }
+        }
+
+        function renderTrimWaveform() {
+            const w = trimCanvas.width = trimCanvas.clientWidth;
+            const h = trimCanvas.height = trimCanvas.clientHeight;
+            trimCtx.clearRect(0, 0, w, h);
+
+            if (!state.audioBuffer) {
+                trimCtx.fillStyle = '#475569';
+                trimCtx.font = '11px sans-serif';
+                trimCtx.textAlign = 'center';
+                trimCtx.fillText(state.lang === 'id' ? 'Upload audio untuk mini waveform' : 'Upload audio for waveform view', w / 2, h / 2 + 4);
+                return;
+            }
+
+            const rawData = state.audioBuffer.getChannelData(0);
+            const step = Math.ceil(rawData.length / w);
+            const amp = h / 2;
+
+            trimCtx.fillStyle = '#6366f1';
+            for (let i = 0; i < w; i++) {
+                let min = 1.0, max = -1.0;
+                for (let j = 0; j < step; j++) {
+                    const datum = rawData[(i * step) + j];
+                    if (datum < min) min = datum;
+                    if (datum > max) max = datum;
+                }
+                trimCtx.fillRect(i, (1 + min) * amp, 1, Math.max(1, (max - min) * amp));
+            }
+        }
+
+        volumeSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            document.getElementById('volumeVal').textContent = `${val}%`;
+            if (state.gainNode) state.gainNode.gain.value = val / 100;
+        });
+
+        speedSlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            document.getElementById('speedVal').textContent = `${val.toFixed(2)}x`;
+            state.playbackRate = val;
+            if (state.sourceNode) state.sourceNode.playbackRate.value = val;
+        });
+
+        presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presetBtns.forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-600/20', 'active');
+                    b.classList.add('border-slate-800', 'bg-slate-950');
+                });
+                btn.classList.remove('border-slate-800', 'bg-slate-950');
+                btn.classList.add('border-indigo-500', 'bg-indigo-600/20', 'active');
+                state.visualStyle = btn.dataset.style;
+            });
+        });
+
+        colorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                colorBtns.forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-slate-900', 'ring-indigo-500', 'active'));
+                btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-slate-900', 'ring-indigo-500', 'active');
+                state.colorTheme = btn.dataset.color;
+            });
+        });
+
+        wavePosYInput.addEventListener('input', (e) => {
+            state.wavePosY = parseFloat(e.target.value);
+            document.getElementById('wavePosVal').textContent = `${state.wavePosY}%`;
+        });
+
+        textPosYInput.addEventListener('input', (e) => {
+            state.textPosY = parseInt(e.target.value);
+            document.getElementById('textPosVal').textContent = `${state.textPosY} px`;
+        });
+
+        songTitleInput.addEventListener('input', (e) => state.songTitle = e.target.value);
+        artistNameInput.addEventListener('input', (e) => state.artistName = e.target.value);
+        showProgressToggle.addEventListener('change', (e) => state.showProgressBar = e.target.checked);
+
+        bgBlurSlider.addEventListener('input', (e) => {
+            state.bgBlur = parseInt(e.target.value);
+            document.getElementById('blurValText').textContent = `${state.bgBlur}px`;
+        });
+
+        bgDimSlider.addEventListener('input', (e) => {
+            state.bgDim = parseInt(e.target.value);
+            document.getElementById('dimValText').textContent = `${state.bgDim}%`;
+        });
+
+        bgBeatPulseToggle.addEventListener('change', (e) => state.bgBeatPulse = e.target.checked);
+        bgBeatStrengthSlider.addEventListener('input', (e) => {
+            state.bgBeatStrength = parseInt(e.target.value);
+            document.getElementById('pulseValText').textContent = `${state.bgBeatStrength}%`;
+        });
+
+        blendModeSelect.addEventListener('change', (e) => state.gradientBlendMode = e.target.value);
+        gradOpacitySlider.addEventListener('input', (e) => {
+            state.gradientOpacity = parseInt(e.target.value);
+            document.getElementById('gradOpacityVal').textContent = `${state.gradientOpacity}%`;
+        });
+
+        randomGradientBtn.addEventListener('click', () => {
+            const randIdx = Math.floor(Math.random() * gradientPresets.length);
+            state.gradientPreset = gradientPresets[randIdx];
+            populateGradientPresets();
+        });
+
+        randomizeBtn.addEventListener('click', () => {
+            const styles = ['bars', 'wave', 'circle', 'pills', 'cyber'];
+            const colors = ['indigo', 'cyan', 'sunset', 'neon', 'mono'];
+
+            const randomStyle = styles[Math.floor(Math.random() * styles.length)];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            const randomPos = Math.floor(Math.random() * 45) + 35;
+
+            document.querySelector(`.preset-style-btn[data-style="${randomStyle}"]`)?.click();
+            document.querySelector(`.color-preset-btn[data-color="${randomColor}"]`)?.click();
+            
+            wavePosYInput.value = randomPos;
+            state.wavePosY = randomPos;
+            document.getElementById('wavePosVal').textContent = `${randomPos}%`;
+
+            randomGradientBtn.click();
+        });
+
+        function getThemeGradients(ctx, height) {
+            let grad = ctx.createLinearGradient(0, 0, 1080, height);
+            switch(state.colorTheme) {
+                case 'cyan':
+                    grad.addColorStop(0, '#22d3ee');
+                    grad.addColorStop(1, '#10b981');
+                    return grad;
+                case 'sunset':
+                    grad.addColorStop(0, '#f59e0b');
+                    grad.addColorStop(1, '#f43f5e');
+                    return grad;
+                case 'neon':
+                    grad.addColorStop(0, '#d946ef');
+                    grad.addColorStop(1, '#ec4899');
+                    return grad;
+                case 'mono':
+                    grad.addColorStop(0, '#f8fafc');
+                    grad.addColorStop(1, '#94a3b8');
+                    return grad;
+                default:
+                    grad.addColorStop(0, '#818cf8');
+                    grad.addColorStop(1, '#c084fc');
+                    return grad;
+            }
+        }
+
+        // Main Canvas Render Loop (1080 x 1920 Internal Resolution)
+        function renderCanvas() {
+            requestAnimationFrame(renderCanvas);
+
+            const W = canvas.width;  // 1080
+            const H = canvas.height; // 1920
+
+            ctx.clearRect(0, 0, W, H);
+
+            // Fetch Frequency Data from Web Audio
+            const bufferLength = state.analyserNode ? state.analyserNode.frequencyBinCount : 64;
+            const dataArray = new Uint8Array(bufferLength);
+            
+            if (state.isPlaying && state.analyserNode) {
+                state.analyserNode.getByteFrequencyData(dataArray);
+            } else {
+                // Smooth idle animation when stopped
+                const time = Date.now() * 0.003;
+                for (let i = 0; i < bufferLength; i++) {
+                    dataArray[i] = Math.sin(time + i * 0.2) * 35 + 45;
+                }
+            }
+
+            // Calculate Bass Energy for Beat Pulse
+            let bassLevel = 0;
+            if (state.isPlaying && dataArray.length > 0) {
+                bassLevel = (dataArray[0] + dataArray[1] + dataArray[2] + dataArray[3]) / 4;
+            }
+
+            let pulseScale = 1;
+            let flashBrightness = 1;
+
+            if (state.bgBeatPulse && state.isPlaying) {
+                const intensity = (state.bgBeatStrength / 100);
+                pulseScale = 1 + (bassLevel / 255) * intensity * 0.45; 
+                flashBrightness = 1 + (bassLevel / 255) * intensity * 0.35;
+            }
+
+            // LAYER 1: Base Background Image or Dark Gradient
+            if (state.backgroundImage) {
+                ctx.save();
+                ctx.translate(W / 2, H / 2);
+                ctx.scale(pulseScale, pulseScale);
+
+                let filterStr = `brightness(${flashBrightness})`;
+                if (state.bgBlur > 0) {
+                    filterStr += ` blur(${state.bgBlur}px)`;
+                }
+                ctx.filter = filterStr;
+
+                const img = state.backgroundImage;
+                const scale = Math.max(W / img.width, H / img.height);
+                const drawW = img.width * scale;
+                const drawH = img.height * scale;
+                ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                ctx.restore();
+            } else {
+                const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                if (state.bgBeatPulse && state.isPlaying) {
+                    const glow = Math.floor((bassLevel / 255) * state.bgBeatStrength * 1.2);
+                    bgGrad.addColorStop(0, '#090d16');
+                    bgGrad.addColorStop(0.5, `rgb(${25 + glow}, ${23 + glow}, ${65 + glow * 2})`);
+                    bgGrad.addColorStop(1, '#020617');
+                } else {
+                    bgGrad.addColorStop(0, '#090d16');
+                    bgGrad.addColorStop(0.5, '#1e1b4b');
+                    bgGrad.addColorStop(1, '#020617');
+                }
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            // LAYER 2: Customizable Gradient Blend Layer (Multi-Color Overlay with Blend Modes)
+            if (state.gradientOpacity > 0 && state.gradientPreset) {
+                ctx.save();
+                ctx.globalCompositeOperation = state.gradientBlendMode;
+                ctx.globalAlpha = state.gradientOpacity / 100;
+
+                const layerGrad = ctx.createLinearGradient(0, 0, W, H);
+                const colors = state.gradientPreset.colors;
+                if (colors.length === 2) {
+                    layerGrad.addColorStop(0, colors[0]);
+                    layerGrad.addColorStop(1, colors[1]);
+                } else if (colors.length >= 3) {
+                    layerGrad.addColorStop(0, colors[0]);
+                    layerGrad.addColorStop(0.5, colors[1]);
+                    layerGrad.addColorStop(1, colors[2]);
+                }
+
+                ctx.fillStyle = layerGrad;
+                ctx.fillRect(0, 0, W, H);
+                ctx.restore();
+            }
+
+            // LAYER 3: Dark Overlay (Dimming)
+            if (state.bgDim > 0) {
+                ctx.fillStyle = `rgba(9, 13, 22, ${state.bgDim / 100})`;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            // Update Current Elapsed Time Text
+            if (state.isPlaying) {
+                const elapsed = getElapsedClipTime();
+                currentTimeText.textContent = formatTime(elapsed);
+            }
+
+            // LAYER 4: Audio Waveform Visualizer
+            const themeGradient = getThemeGradients(ctx, H);
+            const centerY = (state.wavePosY / 100) * H;
+
+            if (state.visualStyle === 'bars') {
+                const barWidth = 14;
+                const gap = 8;
+                const count = 46;
+                const totalWidth = count * (barWidth + gap);
+                const startX = (W - totalWidth) / 2;
+
+                ctx.fillStyle = themeGradient;
+                for (let i = 0; i < count; i++) {
+                    const value = dataArray[i % bufferLength] || 10;
+                    const barHeight = (value / 255) * 280;
+                    const x = startX + i * (barWidth + gap);
+
+                    ctx.beginPath();
+                    ctx.roundRect(x, centerY - barHeight / 2, barWidth, Math.max(10, barHeight), 8);
+                    ctx.fill();
+                }
+            } 
+            else if (state.visualStyle === 'wave') {
+                ctx.save();
+                ctx.beginPath();
+                ctx.strokeStyle = themeGradient;
+                ctx.lineWidth = 10;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = '#818cf8';
+                ctx.shadowBlur = 18;
+
+                const points = 60;
+                const step = W / points;
+
+                ctx.moveTo(0, centerY);
+                for (let i = 0; i <= points; i++) {
+                    const value = dataArray[i % bufferLength] || 10;
+                    const offset = (value / 255) * 180 * Math.sin(i * 0.2);
+                    ctx.lineTo(i * step, centerY + offset);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+            else if (state.visualStyle === 'circle') {
+                const radius = 220;
+                const centerX = W / 2;
+                const circleCenterY = centerY - 50;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(centerX, circleCenterY, radius - 10, 0, Math.PI * 2);
+                ctx.clip();
+                if (state.backgroundImage) {
+                    ctx.drawImage(state.backgroundImage, centerX - radius, circleCenterY - radius, radius * 2, radius * 2);
+                } else {
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.fillRect(centerX - radius, circleCenterY - radius, radius * 2, radius * 2);
+                }
+                ctx.restore();
+
+                const totalBars = 64;
+                for (let i = 0; i < totalBars; i++) {
+                    const angle = (i / totalBars) * Math.PI * 2;
+                    const value = dataArray[i % bufferLength] || 10;
+                    const barH = (value / 255) * 120;
+
+                    const x1 = centerX + Math.cos(angle) * radius;
+                    const y1 = circleCenterY + Math.sin(angle) * radius;
+                    const x2 = centerX + Math.cos(angle) * (radius + barH);
+                    const y2 = circleCenterY + Math.sin(angle) * (radius + barH);
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = themeGradient;
+                    ctx.lineWidth = 6;
+                    ctx.lineCap = 'round';
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                }
+            }
+            else if (state.visualStyle === 'pills') {
+                const count = 30;
+                const pillW = 20;
+                const gap = 12;
+                const totalW = count * (pillW + gap);
+                const startX = (W - totalW) / 2;
+
+                for (let i = 0; i < count; i++) {
+                    const val = dataArray[i % bufferLength] || 10;
+                    const h = (val / 255) * 220;
+                    const x = startX + i * (pillW + gap);
+
+                    ctx.fillStyle = themeGradient;
+                    ctx.beginPath();
+                    ctx.roundRect(x, centerY - h / 2, pillW, Math.max(20, h), 10);
+                    ctx.fill();
+                }
+            }
+            else if (state.visualStyle === 'cyber') {
+                state.particles.forEach(p => {
+                    p.y += p.speedY;
+                    if (p.y < 0) p.y = H;
+                    ctx.fillStyle = `rgba(129, 140, 248, ${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                const count = 48;
+                const barWidth = 12;
+                const gap = 8;
+                const startX = (W - (count * (barWidth + gap))) / 2;
+
+                ctx.fillStyle = themeGradient;
+                for (let i = 0; i < count; i++) {
+                    const val = dataArray[i % bufferLength] || 10;
+                    const h = (val / 255) * 320;
+                    const x = startX + i * (barWidth + gap);
+                    ctx.fillRect(x, centerY - h / 2, barWidth, Math.max(6, h));
+                }
+            }
+
+            // LAYER 5: Song Title & Artist Info Overlay
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 48px "Montserrat", sans-serif';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+            ctx.shadowBlur = 14;
+            
+            const baseTitleY = (state.visualStyle === 'circle') ? centerY + 260 : centerY - 240;
+            const titleY = baseTitleY + state.textPosY;
+            
+            ctx.fillText(state.songTitle || 'Judul Lagu', W / 2, titleY);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '500 32px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(state.artistName || 'Nama Artist', W / 2, titleY + 46);
+            ctx.shadowBlur = 0;
+
+            // LAYER 6: Top Social Story Progress Bar
+            if (state.showProgressBar) {
+                const elapsed = getElapsedClipTime();
+                const progress = Math.min(1, elapsed / state.clipDuration);
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.beginPath();
+                ctx.roundRect(60, 80, W - 120, 8, 4);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(60, 80, (W - 120) * progress, 8, 4);
+                ctx.fill();
+            }
+        }
+
+        // Start animation frame loop
+        requestAnimationFrame(renderCanvas);
+
+        // Web Share API Handler
+        let lastRecordedBlob = null;
+        let lastRecordedFileName = "";
+
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    // Jika ada file video hasil rekaman terakhir, bagikan file tersebut
+                    if (lastRecordedBlob && navigator.canShare && navigator.canShare({ files: [new File([lastRecordedBlob], lastRecordedFileName, { type: lastRecordedBlob.type })] })) {
+                        const file = new File([lastRecordedBlob], lastRecordedFileName, { type: lastRecordedBlob.type });
+                        await navigator.share({
+                            title: 'BeatStory Video',
+                            text: `Cek video visualizer musik ${state.songTitle}!`,
+                            files: [file]
+                        });
+                        return;
+                    }
+
+                    // Fallback: Bagikan tautan aplikasi BeatStory Studio
+                    await navigator.share({
+                        title: 'BeatStory Studio',
+                        text: 'Pembuat Waveform & Visualizer Social Story Audio 9:16',
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        showToast(state.lang === 'id' ? 'Gagal membagikan' : 'Failed to share');
+                    }
+                }
+            } else {
+                // Salin link aplikasi jika Web Share API tidak didukung
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showToast(state.lang === 'id' ? 'Link aplikasi disalin ke clipboard!' : 'App link copied to clipboard!');
+            }
+        });
+
+        // Simplified MP4 Video Recorder Function
+        function getMP4MimeType() {
+            const mp4Types = [
+                'video/mp4;codecs=h264,aac',
+                'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+                'video/mp4',
+                'video/webm;codecs=vp9,opus', // Fallback universal jika browser mobile sangat ketat
+                'video/webm'
+            ];
+            for (const t of mp4Types) {
+                if (MediaRecorder.isTypeSupported(t)) {
+                    return { mimeType: t, ext: t.includes('mp4') ? 'mp4' : 'webm' };
+                }
+            }
+            return { mimeType: 'video/webm', ext: 'webm' };
+        }
+
+        exportVideoBtn.addEventListener('click', async () => {
+            if (!state.audioBuffer) {
+                showToast(state.lang === 'id' ? 'Silakan upload file musik audio terlebih dahulu untuk merekam video!' : 'Please upload audio file first to record video!');
+                return;
+            }
+
+            const { mimeType, ext } = getMP4MimeType();
+
+            const recordingBadge = document.getElementById('recordingBadge');
+            recordingBadge.classList.remove('hidden');
+
+            const canvasStream = canvas.captureStream(60);
+            const combinedStream = new MediaStream([
+                ...canvasStream.getVideoTracks(),
+                ...state.mediaStreamDest.stream.getAudioTracks()
+            ]);
+
+            state.recordedChunks = [];
+
+            try {
+                state.mediaRecorder = new MediaRecorder(combinedStream, { mimeType });
+            } catch (err) {
+                state.mediaRecorder = new MediaRecorder(combinedStream);
+            }
+
+            state.mediaRecorder.ondataavailable = (e) => {
+                if (e.data.size > 0) state.recordedChunks.push(e.data);
+            };
+
+            state.mediaRecorder.onstop = () => {
+                recordingBadge.classList.add('hidden');
+                const blob = new Blob(state.recordedChunks, { type: state.mediaRecorder.mimeType || mimeType });
+                
+                // Simpan rujukan untuk fitur Share
+                lastRecordedBlob = blob;
+                lastRecordedFileName = `beatstory-${Date.now()}.${ext}`;
+
+                const url = URL.URL ? URL.createObjectURL(blob) : window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = lastRecordedFileName;
+                document.body.appendChild(a);
+                a.click();
+
+                showToast(state.lang === 'id' ? 'Video berhasil di-download!' : 'Video downloaded successfully!');
+
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                }, 100);
+            };
+
+            stopAudio();
+            state.pausedAt = 0;
+            playAudio();
+
+            state.mediaRecorder.start();
+
+            const checkEndInterval = setInterval(() => {
+                if (!state.isPlaying || getElapsedClipTime() >= state.clipDuration - 0.2) {
+                    clearInterval(checkEndInterval);
+                    if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+                        state.mediaRecorder.stop();
+                        stopAudio();
+                    }
+                }
+            }, 200);
+        });
+
+        // Initialize on Window Load
+        window.onload = () => {
+            updateTrimUI();
+            renderTrimWaveform();
+        };
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"beb79522ce4943f599bee9c5be1ae6f0","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
