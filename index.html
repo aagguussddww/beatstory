@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090d16">
     <title>BeatStory Studio - Pembuat Visualizer Waveform Audio 9:16</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -109,7 +108,7 @@
     <div class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 md:p-6 overflow-y-auto">
         
         <!-- COLUMN 1 (LEFT / STICKY PREVIEW & TRIMMER): Preview Canvas + Potong Trim Panel -->
-        <div class="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-20 h-fit">
+        <div class="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-20 h-fit">
             
             <!-- Phone Preview Container (9:16 Canvas) -->
             <div class="relative w-full max-w-[340px] sm:max-w-[360px] mx-auto aspect-[9/16] rounded-[32px] bg-slate-900 border-[6px] border-slate-800 phone-shadow flex flex-col overflow-hidden items-center justify-center group">
@@ -121,18 +120,18 @@
                 </div>
 
                 <!-- Canvas Visualizer (Resolution: 1080 x 1920) -->
-                <canvas id="storyCanvas" width="1080" height="1920" role="img" aria-label="Pratinjau visualizer musik 9:16" class="w-full h-full object-cover rounded-[26px]"></canvas>
+                <canvas id="storyCanvas" width="1080" height="1920" class="w-full h-full object-cover rounded-[26px]"></canvas>
 
                 <!-- Floating Playback Controls Overlay -->
                 <div class="absolute bottom-5 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md px-5 py-2.5 rounded-full border border-slate-700/80 shadow-2xl flex items-center gap-4 z-20">
-                    <button id="playPauseBtn" type="button" aria-label="Putar pratinjau" class="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-sm shadow-lg shadow-indigo-600/40 transition">
+                    <button id="playPauseBtn" class="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-sm shadow-lg shadow-indigo-600/40 transition">
                         <i class="fa-solid fa-play ml-0.5"></i>
                     </button>
                     <div class="flex flex-col">
                         <span id="currentTimeText" class="text-xs font-mono font-bold text-slate-100">00:00</span>
                         <span class="text-[10px] text-slate-400" data-i18n="previewTimeLabel">Pratinjau Musik</span>
                     </div>
-                    <button id="stopBtn" type="button" aria-label="Hentikan pratinjau" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs transition">
+                    <button id="stopBtn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs transition">
                         <i class="fa-solid fa-stop"></i>
                     </button>
                 </div>
@@ -155,7 +154,7 @@
 
                 <!-- Mini Audio Waveform Timeline -->
                 <div class="relative bg-slate-950 rounded-xl p-2 border border-slate-800">
-                    <canvas id="trimWaveformCanvas" width="400" height="48" role="img" aria-label="Pratinjau waveform audio" class="w-full h-12 block rounded"></canvas>
+                    <canvas id="trimWaveformCanvas" class="w-full h-12 block rounded"></canvas>
                     <div id="trimOverlay" class="absolute inset-[8px] pointer-events-none flex justify-between border-x-2 border-indigo-500 bg-indigo-500/15"></div>
                 </div>
 
@@ -175,28 +174,14 @@
                         <button data-duration="15" class="trim-duration-btn active px-2 py-1.5 text-xs rounded-xl border border-indigo-500 bg-indigo-600/20 text-indigo-300 font-semibold text-center transition">15s (Story)</button>
                         <button data-duration="30" class="trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition">30s (Reels)</button>
                         <button data-duration="60" class="trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition">60s (Full)</button>
-                                                <button data-duration="120" class="trim-duration-btn px-2 py-1.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200 font-medium text-center transition">120s (Status)</button>
-                                            </div>
-                                        </div>
-                                        <!-- Custom Duration Input -->
-                                        <div class="pt-2 border-t border-slate-800/50">
-                                            <label class="block text-[10px] font-medium text-slate-400 mb-1.5" data-i18n="customDurationLabel">Custom</label>
-                                            <div class="grid grid-cols-4 gap-2">
-                                                <input type="number" id="customDurationInput" min="1" max="300" value="15" class="bg-slate-950 border border-slate-700 rounded-xl px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 w-full">
-                                                <span class="text-xs text-slate-400">detik</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-end space-x-2">
-                                        <button id="applyCustomDuration" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition">Terapkan</button>
-                                    </div>
-                                    </div>
-                                </div>
+                    </div>
+                </div>
+            </div>
 
         </div>
 
         <!-- COLUMN 2 (RIGHT): Settings, Media, Audio Controls & Layer Blends (Scrollable) -->
-        <div class="lg:col-span-8 flex flex-col gap-5">
+        <div class="lg:col-span-7 flex flex-col gap-5">
             
             <!-- Section 1: File Upload & Pexels / Cloudflare Worker Background -->
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
@@ -474,7 +459,7 @@
                 tagline: "Pembuat Waveform & Visualizer Social Story (9:16)",
                 randomize: "Acak Design",
                 shareApp: "Bagikan",
-                exportVideo: "Download Video",
+                exportVideo: "Download MP4",
                 previewTimeLabel: "Pratinjau Musik",
                 recordingText: "MEREKAM VIDEO...",
                 trimTitle: "Potong Durasi (Trim Audio)",
@@ -513,7 +498,7 @@
                 tagline: "9:16 Audio Waveform & Social Story Visualizer",
                 randomize: "Randomize",
                 shareApp: "Share",
-                exportVideo: "Download Video",
+                exportVideo: "Download MP4",
                 previewTimeLabel: "Music Preview",
                 recordingText: "RECORDING VIDEO...",
                 trimTitle: "Trim Audio Segment",
@@ -571,7 +556,7 @@
         // --- APP STATE ---
         const state = {
             lang: 'id',
-            workerUrl: localStorage.getItem('beatstory_worker_url') || MANUAL_WORKER_URL,
+            workerUrl: MANUAL_WORKER_URL,
             audioBuffer: null,
             audioContext: null,
             sourceNode: null,
@@ -622,8 +607,7 @@
 
             // Video Recording
             mediaRecorder: null,
-            recordedChunks: [],
-            isExporting: false
+            recordedChunks: []
         };
 
         // DOM Elements
@@ -643,68 +627,7 @@
         const currentTimeText = document.getElementById('currentTimeText');
         const trimDurationBtns = document.querySelectorAll('.trim-duration-btn');
 
-                // Custom Duration Input Elements
-                const customDurationInput = document.getElementById('customDurationInput');
-                const applyCustomDurationBtn = document.getElementById('applyCustomDuration');
-
-                // Handle trim duration button clicks
-                trimDurationBtns.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        trimDurationBtns.forEach(b => {
-                            b.classList.remove('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
-                            b.classList.add('border-slate-800', 'bg-slate-950', 'text-slate-400');
-                        });
-                        btn.classList.remove('border-slate-800', 'bg-slate-950', 'text-slate-400');
-                        btn.classList.add('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
-                        state.clipDuration = parseFloat(btn.dataset.duration);
-                        if (state.audioBuffer) {
-                            state.clipDuration = Math.min(state.clipDuration, state.audioDuration);
-                        }
-                        document.getElementById('trimDurationDisplay').textContent = `Durasi: ${state.clipDuration}s`;
-
-                        if (state.audioBuffer) {
-                            trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
-                            if (state.startTime > parseFloat(trimStartRange.max)) {
-                                state.startTime = parseFloat(trimStartRange.max);
-                                trimStartRange.value = state.startTime;
-                            }
-                        }
-                        updateTrimUI();
-                        renderTrimWaveform();
-                    });
-                });
-
-                // Handle custom duration input
-                applyCustomDurationBtn.addEventListener('click', () => {
-                    const duration = parseInt(customDurationInput.value, 10) || 15;
-                    if (duration < 1 || duration > 300) {
-                        showToast(state.lang === 'id'
-                            ? 'Durasi harus antara 1-300 detik.'
-                            : 'Duration must be between 1-300 seconds.');
-                        return;
-                    }
-                    if (state.audioBuffer) {
-                        const maximum = Math.max(0, Math.floor(state.audioDuration - state.startTime));
-                        if (duration > maximum) {
-                            showToast(state.lang === 'id'
-                                ? `Durasi maksimal untuk audio ini adalah ${maximum} detik.`
-                                : `Maximum duration for this audio is ${maximum} seconds.`);
-                            return;
-                        }
-                    }
-                    state.clipDuration = duration;
-                    document.getElementById('trimDurationDisplay').textContent = `Durasi: ${state.clipDuration}s`;
-
-                    if (state.audioBuffer) {
-                        trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
-                        trimStartRange.value = Math.min(state.startTime, parseFloat(trimStartRange.max));
-                        state.startTime = parseFloat(trimStartRange.value);
-                    }
-                    updateTrimUI();
-                    renderTrimWaveform();
-                });
-
-                // Pexels Search DOM
+        // Pexels Search DOM
         const pexelsSearchInput = document.getElementById('pexelsSearchInput');
         const pexelsSearchBtn = document.getElementById('pexelsSearchBtn');
 
@@ -756,17 +679,7 @@
 
         if (saveWorkerUrlBtn && workerUrlInput && workerConfigContainer) {
             saveWorkerUrlBtn.addEventListener('click', () => {
-                const candidate = workerUrlInput.value.trim();
-                try {
-                    if (candidate) {
-                        const url = new URL(candidate);
-                        if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Unsupported protocol');
-                    }
-                } catch (err) {
-                    showToast(state.lang === 'id' ? 'Masukkan URL Worker yang valid.' : 'Enter a valid Worker URL.');
-                    return;
-                }
-                state.workerUrl = candidate;
+                state.workerUrl = workerUrlInput.value.trim();
                 localStorage.setItem('beatstory_worker_url', state.workerUrl);
                 workerConfigContainer.classList.add('hidden');
                 const msg = state.lang === 'id' ? 'URL Worker berhasil disimpan!' : 'Worker URL saved!';
@@ -783,12 +696,7 @@
                 toast.className = 'fixed bottom-6 right-6 bg-slate-800 text-slate-100 border border-slate-700 px-4 py-3 rounded-xl shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 text-xs font-semibold';
                 document.body.appendChild(toast);
             }
-            toast.replaceChildren();
-            const icon = document.createElement('i');
-            icon.className = 'fa-solid fa-circle-info text-indigo-400';
-            const text = document.createElement('span');
-            text.textContent = message;
-            toast.append(icon, text);
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-indigo-400"></i> <span>${message}</span>`;
             toast.classList.remove('opacity-0', 'pointer-events-none');
             toast.classList.add('opacity-100');
             setTimeout(() => {
@@ -876,28 +784,19 @@
 
             initAudioEngine();
 
-            try {
-                document.getElementById('audioFileName').textContent = state.lang === 'id' ? 'Memproses audio...' : 'Processing audio...';
-                const arrayBuffer = await file.arrayBuffer();
-                const buffer = await state.audioContext.decodeAudioData(arrayBuffer);
-                stopAudio();
+            const arrayBuffer = await file.arrayBuffer();
+            state.audioContext.decodeAudioData(arrayBuffer, (buffer) => {
                 state.audioBuffer = buffer;
                 state.audioDuration = buffer.duration;
-                state.clipDuration = Math.min(state.clipDuration, buffer.duration);
+                
                 trimStartRange.max = Math.max(0, state.audioDuration - state.clipDuration);
                 trimStartRange.value = 0;
                 state.startTime = 0;
                 state.pausedAt = 0;
-                document.getElementById('audioFileName').textContent = file.name;
-                document.getElementById('trimDurationDisplay').textContent = `${state.lang === 'id' ? 'Durasi:' : 'Duration:'} ${Math.round(state.clipDuration)}s`;
+
                 updateTrimUI();
                 renderTrimWaveform();
-            } catch (err) {
-                console.error('Audio decode failed:', err);
-                state.audioBuffer = null;
-                document.getElementById('audioFileName').textContent = state.lang === 'id' ? 'Gagal memuat audio' : 'Failed to load audio';
-                showToast(state.lang === 'id' ? 'Format audio tidak didukung atau file rusak.' : 'The audio format is unsupported or the file is damaged.');
-            }
+            });
         });
 
         // Image Input Event
@@ -944,10 +843,6 @@
                 if (!label.includes('Fallback')) {
                     const seed = Math.floor(Math.random() * 9999);
                     loadImageFromUrl(`https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=720&h=1280&fit=crop&sig=${seed}`, 'Unsplash (Fallback)');
-                } else {
-                    showToast(state.lang === 'id'
-                        ? 'Gagal memuat gambar background.'
-                        : 'Failed to load background image.');
                 }
             };
             img.src = url;
@@ -965,7 +860,6 @@
                 try {
                     const page = Math.floor(Math.random() * 15) + 1;
                     const res = await fetch(`${state.workerUrl}?query=${encodeURIComponent(query)}&page=${page}`);
-                    if (!res.ok) throw new Error(`Worker request failed (${res.status})`);
                     const data = await res.json();
 
                     if (data.photos && data.photos.length > 0) {
@@ -1022,10 +916,10 @@
 
             state.sourceNode.connect(state.gainNode);
 
-            const offset = Math.min(state.audioDuration, state.startTime + (state.pausedAt / state.playbackRate));
-            state.playbackStartTime = state.audioContext.currentTime;
+            const offset = state.startTime + state.pausedAt;
+            state.playbackStartTime = state.audioContext.currentTime - state.pausedAt;
 
-            state.sourceNode.start(0, offset, Math.max(0, (state.clipDuration - state.pausedAt) / state.playbackRate));
+            state.sourceNode.start(0, offset, state.clipDuration - state.pausedAt);
             state.isPlaying = true;
 
             playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
@@ -1090,9 +984,6 @@
                 btn.classList.add('border-indigo-500', 'bg-indigo-600/20', 'text-indigo-300', 'font-semibold');
 
                 state.clipDuration = parseFloat(btn.dataset.duration);
-                if (state.audioBuffer) {
-                    state.clipDuration = Math.min(state.clipDuration, state.audioDuration);
-                }
                 document.getElementById('trimDurationDisplay').textContent = `Durasi: ${state.clipDuration}s`;
                 
                 if (state.audioBuffer) {
@@ -1162,18 +1053,8 @@
         speedSlider.addEventListener('input', (e) => {
             const val = parseFloat(e.target.value);
             document.getElementById('speedVal').textContent = `${val.toFixed(2)}x`;
-            if (state.isPlaying) {
-                state.pausedAt = getElapsedClipTime();
-                if (state.sourceNode) {
-                    try { state.sourceNode.stop(); } catch (err) {}
-                }
-                state.isPlaying = false;
-            }
             state.playbackRate = val;
-            state.pausedAt = Math.min(state.pausedAt, state.clipDuration);
-            if (state.audioBuffer && state.pausedAt < state.clipDuration) {
-                playAudio();
-            }
+            if (state.sourceNode) state.sourceNode.playbackRate.value = val;
         });
 
         presetBtns.forEach(btn => {
@@ -1577,12 +1458,14 @@
                     }
                 }
             } else {
-                try {
-                    await navigator.clipboard.writeText(window.location.href);
-                    showToast(state.lang === 'id' ? 'Link aplikasi disalin ke clipboard!' : 'App link copied to clipboard!');
-                } catch (err) {
-                    showToast(state.lang === 'id' ? 'Gagal menyalin link aplikasi.' : 'Failed to copy app link.');
-                }
+                // Salin link aplikasi jika Web Share API tidak didukung
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showToast(state.lang === 'id' ? 'Link aplikasi disalin ke clipboard!' : 'App link copied to clipboard!');
             }
         });
 
@@ -1596,7 +1479,7 @@
                 'video/webm'
             ];
             for (const t of mp4Types) {
-                if (typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(t)) {
+                if (MediaRecorder.isTypeSupported(t)) {
                     return { mimeType: t, ext: t.includes('mp4') ? 'mp4' : 'webm' };
                 }
             }
@@ -1608,17 +1491,6 @@
                 showToast(state.lang === 'id' ? 'Silakan upload file musik audio terlebih dahulu untuk merekam video!' : 'Please upload audio file first to record video!');
                 return;
             }
-            if (state.isExporting) return;
-            if (!window.MediaRecorder || typeof canvas.captureStream !== 'function' || !state.mediaStreamDest) {
-                showToast(state.lang === 'id'
-                    ? 'Browser ini belum mendukung perekaman video.'
-                    : 'This browser does not support video recording.');
-                return;
-            }
-
-            state.isExporting = true;
-            exportVideoBtn.disabled = true;
-            exportVideoBtn.classList.add('opacity-60', 'pointer-events-none');
 
             const { mimeType, ext } = getMP4MimeType();
 
@@ -1636,18 +1508,7 @@
             try {
                 state.mediaRecorder = new MediaRecorder(combinedStream, { mimeType });
             } catch (err) {
-                try {
-                    state.mediaRecorder = new MediaRecorder(combinedStream);
-                } catch (fallbackErr) {
-                    console.error('MediaRecorder creation failed:', fallbackErr);
-                    recordingBadge.classList.add('hidden');
-                    canvasStream.getTracks().forEach(track => track.stop());
-                    state.isExporting = false;
-                    exportVideoBtn.disabled = false;
-                    exportVideoBtn.classList.remove('opacity-60', 'pointer-events-none');
-                    showToast(state.lang === 'id' ? 'Gagal memulai perekaman video.' : 'Failed to start video recording.');
-                    return;
-                }
+                state.mediaRecorder = new MediaRecorder(combinedStream);
             }
 
             state.mediaRecorder.ondataavailable = (e) => {
@@ -1662,17 +1523,13 @@
                 lastRecordedBlob = blob;
                 lastRecordedFileName = `beatstory-${Date.now()}.${ext}`;
 
-                const url = URL.createObjectURL(blob);
+                const url = URL.URL ? URL.createObjectURL(blob) : window.URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.style.display = 'none';
                 a.href = url;
                 a.download = lastRecordedFileName;
                 document.body.appendChild(a);
                 a.click();
-                canvasStream.getTracks().forEach(track => track.stop());
-                state.isExporting = false;
-                exportVideoBtn.disabled = false;
-                exportVideoBtn.classList.remove('opacity-60', 'pointer-events-none');
 
                 showToast(state.lang === 'id' ? 'Video berhasil di-download!' : 'Video downloaded successfully!');
 
@@ -1682,33 +1539,11 @@
                 }, 100);
             };
 
-            state.mediaRecorder.onerror = (event) => {
-                console.error('MediaRecorder error:', event.error || event);
-                recordingBadge.classList.add('hidden');
-                canvasStream.getTracks().forEach(track => track.stop());
-                state.isExporting = false;
-                exportVideoBtn.disabled = false;
-                exportVideoBtn.classList.remove('opacity-60', 'pointer-events-none');
-                showToast(state.lang === 'id' ? 'Perekaman video mengalami kesalahan.' : 'Video recording failed.');
-            };
-
             stopAudio();
             state.pausedAt = 0;
             playAudio();
 
-            try {
-                state.mediaRecorder.start(1000);
-            } catch (err) {
-                console.error('MediaRecorder start failed:', err);
-                recordingBadge.classList.add('hidden');
-                canvasStream.getTracks().forEach(track => track.stop());
-                state.isExporting = false;
-                exportVideoBtn.disabled = false;
-                exportVideoBtn.classList.remove('opacity-60', 'pointer-events-none');
-                showToast(state.lang === 'id' ? 'Gagal memulai perekaman video.' : 'Failed to start video recording.');
-                stopAudio();
-                return;
-            }
+            state.mediaRecorder.start();
 
             const checkEndInterval = setInterval(() => {
                 if (!state.isPlaying || getElapsedClipTime() >= state.clipDuration - 0.2) {
