@@ -195,7 +195,7 @@
         </div>
 
         <!-- COLUMN 2 (RIGHT): Settings, Media, Audio Controls & Layer Blends (Scrollable) -->
-        <div class="lg:col-span-8 flex flex-col gap-5">
+        <div class="lg:col-span-8 min-w-0 w-full flex flex-col gap-5">
             
             <!-- Section 1: File Upload & Pexels / Cloudflare Worker Background -->
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
@@ -205,7 +205,7 @@
                     </h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
                     <!-- Audio File Input -->
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="audioUploadLabel">1. Unggah Musik (Audio)</label>
@@ -256,7 +256,7 @@
                     <i class="fa-solid fa-font"></i> <span data-i18n="textSectionTitle">Teks Judul & Artist</span>
                 </h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1" data-i18n="songTitleLabel">Judul Lagu</label>
                         <input id="songTitleInput" type="text" value="Judul" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
@@ -268,7 +268,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 pt-1">
                     <!-- Text Position Y Slider -->
                     <div>
                         <div class="flex justify-between text-xs text-slate-300 mb-1">
@@ -289,11 +289,11 @@
 
             <!-- Section 2: Dedicated Layer Gradient Overlay & Blend Modes -->
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-xl">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <h2 class="min-w-0 text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
                         <i class="fa-solid fa-layer-group"></i> <span data-i18n="gradientLayerTitle">Layer Gradien Warna & Blend Mode</span>
                     </h2>
-                    <button id="randomGradientBtn" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
+                    <button id="randomGradientBtn" class="shrink-0 text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
                         <i class="fa-solid fa-shuffle"></i> <span data-i18n="randomGradBtn">Acak Gradien</span>
                     </button>
                 </div>
@@ -301,13 +301,13 @@
                 <!-- Gradient Color Presets Swatches -->
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-2" data-i18n="gradPresetLabel">Pilihan Gradien (2-3 Warna)</label>
-                    <div class="grid grid-cols-5 gap-2" id="gradientPresetsContainer">
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="gradientPresetsContainer">
                         <!-- Populated dynamically via JavaScript -->
                     </div>
                 </div>
 
                 <!-- Blend Mode & Transparency Slider -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 pt-1">
                     <!-- Blend Mode Selector -->
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="blendModeLabel">Blend Mode (Campuran)</label>
@@ -345,7 +345,7 @@
                 </div>
 
                 <!-- Style Selector -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
                     <button data-style="bars" class="preset-style-btn active p-2.5 rounded-xl border border-indigo-500 bg-indigo-600/20 text-slate-200 text-xs font-semibold flex flex-col items-center gap-1.5 transition">
                         <i class="fa-solid fa-chart-simple text-indigo-400 text-base"></i>
                         <span>Bars</span>
@@ -369,7 +369,7 @@
                 </div>
 
                 <!-- Waveform Y-Pos & Color Theme -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
                     <!-- Wave Position Y Slider -->
                     <div>
                         <div class="flex justify-between text-xs text-slate-300 mb-1">
@@ -382,7 +382,7 @@
                     <!-- Theme Color Presets -->
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="waveThemeLabel">Skema Warna Waveform</label>
-                        <div class="flex gap-2">
+                        <div class="flex flex-wrap gap-2">
                             <button data-color="indigo" class="color-preset-btn active w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 ring-2 ring-offset-2 ring-offset-slate-900 ring-indigo-500"></button>
                             <button data-color="cyan" class="color-preset-btn w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400"></button>
                             <button data-color="sunset" class="color-preset-btn w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500"></button>
@@ -400,7 +400,7 @@
                     <i class="fa-solid fa-volume-high"></i> <span data-i18n="audioControlsTitle">Pengaturan Audio (Volume & Tempo)</span>
                 </h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
                     <!-- Master Volume Slider -->
                     <div>
                         <div class="flex justify-between text-xs text-slate-300 mb-1">
@@ -436,7 +436,7 @@
                     <input id="bgBeatPulseToggle" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600 cursor-pointer">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-3">
                     <div>
                         <div class="flex justify-between text-xs text-slate-300 mb-1">
                             <span data-i18n="pulseStrengthLabel">Kekuatan Jedak</span>
